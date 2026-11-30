@@ -14,7 +14,7 @@ fi
 
 echo "==> browsers-templates (master)"
 rm -rf ./browsers-templates
-git clone --quiet --depth=1 -b master https://codefloe.com/Ruintar/browsers-templates ./browsers-templates
+git clone --quiet --depth=1 https://codefloe.com/Ruintar/browsers-templates ./browsers-templates
 
 # Single source of suspension: browsers-templates/suspended-packages.txt,
 # merged with the SUSPENDED_PKGS variable (comments and surrounding
