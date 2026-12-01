@@ -12,7 +12,7 @@ if [ ! -w "$STATE_DIR" ] || [ ! -x "$STATE_DIR" ]; then
     exit 1
 fi
 
-echo "==> browsers-templates (master)"
+echo "==> browsers-templates (default branch)"
 rm -rf ./browsers-templates
 git clone --quiet --depth=1 https://codefloe.com/Ruintar/browsers-templates ./browsers-templates
 
@@ -42,27 +42,45 @@ else
     echo "==> no suspended packages configured"
 fi
 
-# browsers-templates is the single source of package templates: every
-# directory under srcpkgs/ that ships a template file is ingested. No
-# individual package repositories are cloned anymore. The catalog of
-# ingested packages is recorded in the state directory so the next steps
-# never mix native void-packages packages into the pipeline.
+# browsers-templates is the single source of package templates. Every final
+# directory that ships a template file is ingested, in both layouts defined
+# by TEMPLATE-CONTRACT.md: a mono package (browsers-templates/srcpkgs/<pkg>/)
+# or a multi-repo subtemplate (browsers-templates/srcpkgs/<group>/<pkg>/,
+# e.g. thorium/<channel> or firedragon/<variant>). The catalog of ingested
+# packages is recorded in the state directory so the next steps never mix
+# native void-packages packages into the pipeline.
+ingest_template() {
+    _src_dir="$1"
+    _pkg="$2"
+    template_count=$((template_count + 1))
+    if is_suspended "$_pkg"; then
+        echo "==> ${_pkg}: suspended, blocking the pull"
+        rm -rf "${VOID_PACKAGES_DIR}/srcpkgs/${_pkg}"
+        return 0
+    fi
+    echo "==> ${_pkg} (from browsers-templates)"
+    rm -rf "${VOID_PACKAGES_DIR}/srcpkgs/${_pkg}"
+    mkdir -p "${VOID_PACKAGES_DIR}/srcpkgs/${_pkg}"
+    cp -r "${_src_dir}." "${VOID_PACKAGES_DIR}/srcpkgs/${_pkg}/"
+    printf '%s\n' "$_pkg" >> "${STATE_DIR}/active-pkgs.txt"
+}
+
 : > "${STATE_DIR}/active-pkgs.txt"
 template_count=0
 for d in browsers-templates/srcpkgs/*/; do
-    [ -f "${d}template" ] || continue
-    template_count=$((template_count + 1))
-    pkg=$(basename "$d")
-    if is_suspended "$pkg"; then
-        echo "==> ${pkg}: suspended, blocking the pull"
-        rm -rf "${VOID_PACKAGES_DIR}/srcpkgs/${pkg}"
+    if [ -f "${d}template" ]; then
+        ingest_template "$d" "$(basename "$d")"
         continue
     fi
-    echo "==> ${pkg} (from browsers-templates)"
-    rm -rf "${VOID_PACKAGES_DIR}/srcpkgs/${pkg}"
-    mkdir -p "${VOID_PACKAGES_DIR}/srcpkgs/${pkg}"
-    cp -r "${d}." "${VOID_PACKAGES_DIR}/srcpkgs/${pkg}/"
-    printf '%s\n' "$pkg" >> "${STATE_DIR}/active-pkgs.txt"
+    _group_pulled=0
+    for sub in "${d}"*/; do
+        [ -f "${sub}template" ] || continue
+        ingest_template "$sub" "$(basename "$sub")"
+        _group_pulled=1
+    done
+    if [ "$_group_pulled" -eq 0 ]; then
+        echo "warning: $(basename "$d") has no template and no subdirectory with a template, skipping" >&2
+    fi
 done
 
 if [ "$template_count" -eq 0 ]; then
