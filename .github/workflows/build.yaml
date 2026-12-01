@@ -107,7 +107,7 @@ jobs:
         run: git clone --depth=1 --branch=master https://github.com/void-linux/void-packages
 
       - name: Clone xbps-universe
-        run: git clone --depth=1 --branch=master "https://github.com/${REPO}" xbps-universe
+        run: git clone --depth=1 "https://github.com/${REPO}" xbps-universe
 
       - name: Populate srcpkgs
         run: |
@@ -529,6 +529,8 @@ jobs:
           gh release delete-asset latest "${ARCH}-repodata" --repo "${REPO}" --yes || true
 
       - name: Generate build manifest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           : > ~/manifest-"${ARCH}".txt
           while read -r line; do
@@ -545,6 +547,11 @@ jobs:
           if [ "${LIBREWOLF_MIRROR:-0}" = "1" ] && ! grep -qx librewolf ${XBPS_STATE_DIR}/suspended-pkgs.txt 2>/dev/null; then
             if [ -s ${XBPS_STATE_DIR}/librewolf-row.txt ]; then
               cat ${XBPS_STATE_DIR}/librewolf-row.txt >> ~/manifest-"${ARCH}".txt
+            elif lw_asset=$(gh release view latest --repo "${REPO}" --json assets --jq '.assets[].name' 2>/dev/null \
+                | grep -E "^librewolf-[0-9].*\.${ARCH}\.xbps$" | head -n1); [ -n "$lw_asset" ]; then
+              lw_ver=$(echo "$lw_asset" | sed -E "s/^librewolf-//; s/\.${ARCH}\.xbps$//")
+              echo "librewolf: no new upstream release, reconciling with the published asset (${lw_ver})"
+              echo "librewolf ${lw_ver} OK" >> ~/manifest-"${ARCH}".txt
             else
               echo "librewolf - FAIL" >> ~/manifest-"${ARCH}".txt
             fi
@@ -584,7 +591,7 @@ jobs:
 
       - name: Resolve suspended packages
         run: |
-          if git clone --quiet --depth=1 -b master https://codefloe.com/Ruintar/browsers-templates browsers-templates; then
+          if git clone --quiet --depth=1 https://codefloe.com/Ruintar/browsers-templates browsers-templates; then
             echo "browsers-templates cloned"
           else
             echo "::warning::unable to clone browsers-templates, relying on the SUSPENDED_PKGS variable only"
