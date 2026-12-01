@@ -7,6 +7,10 @@ on:
         description: "Rebuild all packages, ignoring what is already published"
         type: boolean
         default: false
+      update_source_code:
+        description: "Update only the source code of the existing latest release"
+        type: boolean
+        default: false
   schedule:
     - cron: "0 */8 * * *"
 
@@ -23,6 +27,7 @@ env:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_dispatch' || inputs.update_source_code != true || inputs.force_rebuild == true
     name: Build (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     strategy:
@@ -891,4 +896,61 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "Update PACKAGES.md"
-          file_pattern: PACKAGES.md
+          file_pattern: PACKAGES.md\n
+  update-source-code:
+    name: Update release source code only
+    needs:
+      - build
+      - create-github-release
+    if: >-
+      always() &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.update_source_code == true &&
+      (needs.build.result == 'success' || needs.build.result == 'skipped') &&
+      (needs.create-github-release.result == 'success' || needs.create-github-release.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout xbps-universe
+        uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
+
+      - name: Update latest tag without changing release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          if ! gh release view latest --repo "${REPO}" >/dev/null 2>&1; then
+            echo "error: release latest does not exist; refusing to create a release"
+            exit 1
+          fi
+
+          git fetch --force origin \
+            +refs/heads/master:refs/remotes/origin/master
+
+          if ! git fetch --force origin \
+            +refs/tags/latest:refs/tags/latest; then
+            echo "error: tag latest does not exist; refusing to create it"
+            exit 1
+          fi
+
+          target_sha="$(git rev-parse refs/remotes/origin/master)"
+          current_sha="$(git rev-parse 'refs/tags/latest^{commit}')"
+
+          if [ "${current_sha}" = "${target_sha}" ]; then
+            echo "source code is already up to date: ${target_sha}"
+            exit 0
+          fi
+
+          git tag -f latest "${target_sha}"
+          git push --force origin \
+            refs/tags/latest:refs/tags/latest
+
+          echo "release latest source code now points to ${target_sha}"
