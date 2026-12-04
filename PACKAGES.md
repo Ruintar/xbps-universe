@@ -21,7 +21,7 @@
 | thorium-browser-sse3 | - | ✅ 158.0.8127.41_2 |
 | thorium-browser-sse4 | - | ✅ 158.0.8127.41_2 |
 | tor-browser | ✅ 16.0.3_1 | ✅ 16.0.3_1 |
-| ungoogled-chromium | ✅ 156.0.8078.79.1_1 | ✅ 156.0.8078.79.1_1 |
+| ungoogled-chromium | - | ✅ 158.0.8127.107.1_1 |
 | vivaldi | ✅ 8.3.4191.52+1_1 | ✅ 8.3.4191.52+1_1 |
 | vivaldi-snapshot | ✅ 8.4.4250.3+1_1 | ✅ 8.4.4250.3+1_1 |
 | waterfox | ✅ 6.7.9_1 | ✅ 6.7.9_1 |
