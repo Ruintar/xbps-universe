@@ -896,7 +896,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "Update PACKAGES.md"
-          file_pattern: PACKAGES.md\n
+          file_pattern: PACKAGES.md
   update-source-code:
     name: Update release source code only
     needs:
