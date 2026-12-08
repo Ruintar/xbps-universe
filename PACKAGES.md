@@ -1,10 +1,10 @@
 | Package | aarch64 | x86_64 |
 |---|---|---|
 | brave-browser | ✅ 1.100.62_2 | ✅ 1.100.62_2 |
-| brave-browser-beta | ✅ 1.102.61_2 | ✅ 1.102.61_2 |
+| brave-browser-beta | ✅ 1.102.64_1 | ✅ 1.102.64_1 |
 | brave-browser-nightly | ✅ 1.103.12_1 | ✅ 1.103.12_1 |
 | brave-origin | ✅ 1.100.62_2 | ✅ 1.100.62_2 |
-| brave-origin-beta | ✅ 1.102.61_2 | ✅ 1.102.61_2 |
+| brave-origin-beta | ✅ 1.102.64_1 | ✅ 1.102.64_1 |
 | brave-origin-nightly | ✅ 1.103.12_1 | ✅ 1.103.12_1 |
 | firedragon | ✅ 13.14.1_1 | ✅ 13.14.1_1 |
 | firedragon-catppuccin | ✅ 13.14.1_1 | ✅ 13.14.1_1 |
