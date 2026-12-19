@@ -1,9 +1,9 @@
 | Package | aarch64 | x86_64 |
 |---|---|---|
-| brave-browser | ✅ 1.101.66_1 | ✅ 1.101.66_1 |
+| brave-browser | ✅ 1.101.67_1 | ✅ 1.101.67_1 |
 | brave-browser-beta | ✅ 1.102.71_1 | ✅ 1.102.71_1 |
 | brave-browser-nightly | ✅ 1.104.4_1 | ✅ 1.104.4_1 |
-| brave-origin | ✅ 1.101.66_1 | ✅ 1.101.66_1 |
+| brave-origin | ✅ 1.101.67_1 | ✅ 1.101.67_1 |
 | brave-origin-beta | ✅ 1.102.71_1 | ✅ 1.102.71_1 |
 | brave-origin-nightly | ✅ 1.104.4_1 | ✅ 1.104.4_1 |
 | firedragon | ✅ 13.15.2_1 | ✅ 13.15.2_1 |
@@ -22,8 +22,8 @@
 | thorium-browser-sse3 | - | ✅ 158.0.8127.41_2 |
 | thorium-browser-sse4 | - | ✅ 158.0.8127.41_2 |
 | tor-browser | ✅ 16.0.4_1 | ✅ 16.0.4_1 |
-| ungoogled-chromium | ✅ 159.0.8154.107.1_1 | ✅ 159.0.8154.107.1_1 |
-| vivaldi | ✅ 8.3.4191.59+1_1 | ✅ 8.3.4191.59+1_1 |
+| ungoogled-chromium | ✅ 159.0.8154.112.1_1 | ✅ 159.0.8154.112.1_1 |
+| vivaldi | ✅ 8.3.4191.64+1_1 | ✅ 8.3.4191.64+1_1 |
 | vivaldi-snapshot | ✅ 8.4.4255.6+1_1 | ✅ 8.4.4255.6+1_1 |
 | waterfox | ✅ 6.7.10_1 | ✅ 6.7.10_1 |
 | zen-browser | ✅ 1.27b_1 | ✅ 1.27b_1 |
