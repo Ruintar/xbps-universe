@@ -16,14 +16,14 @@
 | opera | ✅ 142.0.6098.45_1 | ✅ 142.0.6098.45_1 |
 | opera-developer | ✅ 143.0.6113.0_1 | ✅ 143.0.6113.0_1 |
 | opera-gx | - | ✅ 142.0.6098.52_1 |
-| thorium-browser | ✅ 158.0.8127.41_2 | ✅ 158.0.8127.41_2 |
-| thorium-browser-avx2 | - | ✅ 158.0.8127.41_2 |
-| thorium-browser-avx512 | - | ✅ 158.0.8127.41_2 |
-| thorium-browser-sse3 | - | ✅ 158.0.8127.41_2 |
-| thorium-browser-sse4 | - | ✅ 158.0.8127.41_2 |
+| thorium-browser | ✅ 159.0.8154.74_2 | ✅ 159.0.8154.74_2 |
+| thorium-browser-avx2 | - | ✅ 159.0.8154.74_2 |
+| thorium-browser-avx512 | - | ✅ 159.0.8154.74_2 |
+| thorium-browser-sse3 | - | ✅ 159.0.8154.74_2 |
+| thorium-browser-sse4 | - | ✅ 159.0.8154.74_2 |
 | tor-browser | ✅ 16.0.4_1 | ✅ 16.0.4_1 |
 | ungoogled-chromium | ✅ 159.0.8154.112.1_1 | ✅ 159.0.8154.112.1_1 |
 | vivaldi | ✅ 8.3.4191.64+1_1 | ✅ 8.3.4191.64+1_1 |
 | vivaldi-snapshot | ✅ 8.4.4255.6+1_1 | ✅ 8.4.4255.6+1_1 |
 | waterfox | ✅ 6.7.10_1 | ✅ 6.7.10_1 |
-| zen-browser | ✅ 1.27b_1 | ✅ 1.27b_1 |
+| zen-browser | ✅ 1.27.1b_1 | ✅ 1.27.1b_1 |
