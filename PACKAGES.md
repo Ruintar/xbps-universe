@@ -2,7 +2,7 @@
 |---|---|---|
 | brave-browser | ✅ 1.101.67_1 | ✅ 1.101.67_1 |
 | brave-browser-beta | ✅ 1.102.71_1 | ✅ 1.102.71_1 |
-| brave-browser-nightly | ✅ 1.104.4_1 | ✅ 1.104.4_1 |
+| brave-browser-nightly | ✅ 1.104.7_1 | ✅ 1.104.7_1 |
 | brave-origin | ✅ 1.101.67_1 | ✅ 1.101.67_1 |
 | brave-origin-beta | ✅ 1.102.71_1 | ✅ 1.102.71_1 |
 | brave-origin-nightly | ✅ 1.104.4_1 | ✅ 1.104.4_1 |
