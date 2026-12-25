@@ -2,10 +2,10 @@
 |---|---|---|
 | brave-browser | ✅ 1.101.68_1 | ✅ 1.101.68_1 |
 | brave-browser-beta | ✅ 1.103.55_1 | ✅ 1.103.55_1 |
-| brave-browser-nightly | ✅ 1.104.22_1 | ✅ 1.104.22_1 |
+| brave-browser-nightly | ✅ 1.104.26_1 | ✅ 1.104.26_1 |
 | brave-origin | ✅ 1.101.68_1 | ✅ 1.101.68_1 |
 | brave-origin-beta | ✅ 1.103.55_1 | ✅ 1.103.55_1 |
-| brave-origin-nightly | ✅ 1.104.22_1 | ✅ 1.104.22_1 |
+| brave-origin-nightly | ✅ 1.104.26_1 | ✅ 1.104.26_1 |
 | firedragon | ✅ 13.15.2_1 | ✅ 13.15.2_1 |
 | firedragon-catppuccin | ✅ 13.15.2_1 | ✅ 13.15.2_1 |
 | floorp | ✅ 12.21.6_1 | ✅ 12.21.6_1 |
