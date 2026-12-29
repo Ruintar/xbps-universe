@@ -1,13 +1,13 @@
 | Package | aarch64 | x86_64 |
 |---|---|---|
 | brave-browser | ✅ 1.101.68_1 | ✅ 1.101.68_1 |
-| brave-browser-beta | ✅ 1.103.55_1 | ✅ 1.103.55_1 |
+| brave-browser-beta | ✅ 1.103.58_1 | ✅ 1.103.58_1 |
 | brave-browser-nightly | ✅ 1.104.30_1 | ✅ 1.104.30_1 |
 | brave-origin | ✅ 1.101.68_1 | ✅ 1.101.68_1 |
-| brave-origin-beta | ✅ 1.103.55_1 | ✅ 1.103.55_1 |
+| brave-origin-beta | ✅ 1.103.58_1 | ✅ 1.103.58_1 |
 | brave-origin-nightly | ✅ 1.104.30_1 | ✅ 1.104.30_1 |
-| firedragon | ✅ 13.15.2_1 | ✅ 13.15.2_1 |
-| firedragon-catppuccin | ✅ 13.15.2_1 | ✅ 13.15.2_1 |
+| firedragon | ✅ 13.15.3_1 | ✅ 13.15.3_1 |
+| firedragon-catppuccin | ✅ 13.15.3_1 | ✅ 13.15.3_1 |
 | floorp | ✅ 12.21.6_1 | ✅ 12.21.6_1 |
 | helium | ✅ 0.23.4.1_1 | ✅ 0.23.4.1_1 |
 | kromite | - | ✅ 159.0.8154.115_1 |
