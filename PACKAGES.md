@@ -2,10 +2,10 @@
 |---|---|---|
 | brave-browser | ✅ 1.101.68_1 | ✅ 1.101.68_1 |
 | brave-browser-beta | ✅ 1.103.58_1 | ✅ 1.103.58_1 |
-| brave-browser-nightly | ✅ 1.104.34_1 | ✅ 1.104.34_1 |
+| brave-browser-nightly | ✅ 1.104.38_1 | ✅ 1.104.38_1 |
 | brave-origin | ✅ 1.101.68_1 | ✅ 1.101.68_1 |
 | brave-origin-beta | ✅ 1.103.58_1 | ✅ 1.103.58_1 |
-| brave-origin-nightly | ✅ 1.104.34_1 | ✅ 1.104.34_1 |
+| brave-origin-nightly | ✅ 1.104.38_1 | ✅ 1.104.38_1 |
 | firedragon | ✅ 13.15.3_1 | ✅ 13.15.3_1 |
 | firedragon-catppuccin | ✅ 13.15.3_1 | ✅ 13.15.3_1 |
 | floorp | ✅ 12.21.6_1 | ✅ 12.21.6_1 |
@@ -23,7 +23,7 @@
 | thorium-browser-sse4 | - | ✅ 159.0.8154.74_2 |
 | tor-browser | ✅ 16.0.4_1 | ✅ 16.0.4_1 |
 | ungoogled-chromium | ✅ 159.0.8154.112.1_1 | ✅ 159.0.8154.112.1_1 |
-| vivaldi | ✅ 8.3.4191.64+1_1 | ✅ 8.3.4191.64+1_1 |
+| vivaldi | ✅ 8.3.4191.69+1_1 | ✅ 8.3.4191.69+1_1 |
 | vivaldi-snapshot | ✅ 8.4.4255.6+1_1 | ✅ 8.4.4255.6+1_1 |
 | waterfox | ✅ 6.7.11_1 | ✅ 6.7.11_1 |
 | zen-browser | ✅ 1.28b_1 | ✅ 1.28b_1 |
