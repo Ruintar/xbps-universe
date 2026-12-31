@@ -1,7 +1,7 @@
 | Package | aarch64 | x86_64 |
 |---|---|---|
 | brave-browser | ✅ 1.101.68_1 | ✅ 1.101.68_1 |
-| brave-browser-beta | ✅ 1.103.58_1 | ✅ 1.103.58_1 |
+| brave-browser-beta | ✅ 1.103.60_1 | ✅ 1.103.60_1 |
 | brave-browser-nightly | ✅ 1.104.38_1 | ✅ 1.104.38_1 |
 | brave-origin | ✅ 1.101.68_1 | ✅ 1.101.68_1 |
 | brave-origin-beta | ✅ 1.103.58_1 | ✅ 1.103.58_1 |
